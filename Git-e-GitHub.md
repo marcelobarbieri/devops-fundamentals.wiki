@@ -39,14 +39,17 @@ gh --version
 gh version 2.46.0 (2024-03-20)
 https://github.com/cli/cli/releases/tag/v2.46.0
 ```
-# Entendendo os repositórios
-# Criando seu primeiro repositório
-# Entendendo as opções do repositório
+
+# Repositórios
+
+## Entendendo os repositórios
+## Criando seu primeiro repositório
+## Entendendo as opções do repositório
 
 - Unwatch - Notificações
 - Fork - Cópia do Projeto
 
-# Explorando as opções do repositório
+## Explorando as opções do repositório
 
 - Code
 - Issues
@@ -63,7 +66,6 @@ Separar código de tarefas administrativas:
 - Asana
 
 Utilizar ferramenta externa para gerenciamento do projeto
-
 
 # Criando issues
 # Criando projetos no GitHub
