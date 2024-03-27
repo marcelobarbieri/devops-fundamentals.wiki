@@ -1,4 +1,4 @@
-## Apresentação
+# Apresentação
 
 O que você vai aprender?
 - Git
@@ -10,11 +10,11 @@ O que você vai aprender?
 
 > Deployment de uma aplicação completa, totalmente automatizado
 
-## O que é DevOps
+# O que é DevOps
 
 **DevOps** (Developer and Operations) é uma cultura
 
-## Terminal e Git
+# Terminal e Git
 
 Ferramentas:
 - https://ohmyposh.dev/
@@ -27,7 +27,7 @@ git --version
 git version 2.44.0.windows.1
 ```
 
-### Um overview sobre o GitHub
+# Um overview sobre o GitHub
 
 http://github.com/
 
@@ -40,16 +40,14 @@ gh version 2.46.0 (2024-03-20)
 https://github.com/cli/cli/releases/tag/v2.46.0
 ```
 
-## Repositórios
-
-### Entendendo os repositórios
-### Criando seu primeiro repositório
-### Entendendo as opções do repositório
+# Entendendo os repositórios
+# Criando seu primeiro repositório
+# Entendendo as opções do repositório
 
 - Unwatch - Notificações
 - Fork - Cópia do Projeto
 
-### Explorando as opções do repositório
+# Explorando as opções do repositório
 
 - Code
 - Issues
@@ -67,8 +65,8 @@ Separar código de tarefas administrativas:
 
 Utilizar ferramenta externa para gerenciamento do projeto
 
-## Criando issues
-## Criando projetos no GitHub
+# Criando issues
+# Criando projetos no GitHub
 
 Repositório N:N Projetos
 
@@ -79,6 +77,6 @@ Board:
 - QA
 - Done
 
-## Issues e projects
-## Milestones
-## Wiki
+# Issues e projects
+# Milestones
+# Wiki
