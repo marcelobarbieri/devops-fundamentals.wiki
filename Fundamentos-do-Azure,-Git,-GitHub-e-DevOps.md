@@ -1,4 +1,4 @@
-- [Git e GitHub](https://github.com/marcelobarbieri/devops-fundamentals/wiki/Git-e-GitHub)
-- Nuget e GitHub Packages
-- Azure
-- Real-World
+1. [Git e GitHub](https://github.com/marcelobarbieri/devops-fundamentals/wiki/Git-e-GitHub)
+2. Nuget e GitHub Packages
+3. Azure
+4. Real-World
