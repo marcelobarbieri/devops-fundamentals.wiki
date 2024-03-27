@@ -90,3 +90,59 @@ Cópia do código do projeto
 
 Exemplo: https://github.com/andrebaltieri/Flunt
 
+# Clonando o repositório
+
+Verificar a autenticação com o GitHub:
+
+```
+> gh --version
+
+gh version 2.46.0 (2024-03-20)
+https://github.com/cli/cli/releases/tag/v2.46.0
+```
+
+```
+> gh auth login
+
+? What account do you want to log into?  [Use arrows to move, type to filter]
+> GitHub.com
+  GitHub Enterprise Server
+
+? What is your preferred protocol for Git operations on this host?  [Use arrows to move, type to filter]
+> HTTPS
+  SSH
+
+? Authenticate Git with your GitHub credentials? (Y/n)
+
+? How would you like to authenticate GitHub CLI?  [Use arrows to move, type to filter]
+> Login with a web browser
+  Paste an authentication token
+
+! First copy your one-time code: ****-****
+Press Enter to open github.com in your browser...
+
+✓ Authentication complete.
+- gh config set -h github.com git_protocol https
+✓ Configured git protocol
+✓ Logged in as marcelobarbieri
+```
+
+```
+> cd c:\dev\
+> git clone <url.git> <diretorio>
+```
+
+```
+> git clone https://github.com/marcelobarbieri/meu-primeiro-repo
+> ls
+meu-primeiro-repo
+```
+
+```
+> git clone https://github.com/marcelobarbieri/meu-primeiro-repo MeuPrimeiroRepo
+> ls
+MeuPrimeiroRepo
+```
+
+https://desktop.github.com/
+
