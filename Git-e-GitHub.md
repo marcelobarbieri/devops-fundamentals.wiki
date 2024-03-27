@@ -80,3 +80,13 @@ Board:
 # Issues e projects
 # Milestones
 # Wiki
+# Configurações
+
+- Discussões
+
+# Fazendo um fork
+
+Cópia do código do projeto
+
+Exemplo: https://github.com/andrebaltieri/Flunt
+
