@@ -146,3 +146,27 @@ MeuPrimeiroRepo
 
 https://desktop.github.com/
 
+# Inicializando um repositório localmente
+
+## Criar um novo repositório no GitHub
+
+```
+> cd c:\dev\
+> git clone <url.git>
+
+Cloning into '<repo name>'...
+warning: You appear to have cloned an empty repository.
+```
+
+```
+> cd .\<repo-name>\
+> ls
+```
+
+## Repositório local já existente
+
+```
+> cd c:\dev\
+> git init
+Initialized empty Git repository in c:\dev\.git\
+```
