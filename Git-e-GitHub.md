@@ -170,3 +170,18 @@ warning: You appear to have cloned an empty repository.
 > git init
 Initialized empty Git repository in c:\dev\.git\
 ```
+
+# Configurações Globais
+
+Branch 'master' switched to 'main'
+
+```
+> git config --global init.defaultBranch main
+> git config --global user.name "<nome>"
+> git config --global user.email "<e-mail>"
+```
+```
+> cd c:\dev\
+> git init 
+(Branch main)
+```
