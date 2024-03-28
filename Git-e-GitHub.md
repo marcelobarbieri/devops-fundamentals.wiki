@@ -185,3 +185,47 @@ Branch 'master' switched to 'main'
 > git init 
 (Branch main)
 ```
+
+# Adicionando arquivo
+
+```
+> cd c:\dev\
+> mkdir MeuPrimeiroRepo
+> cd MeuPrimeiroRepo
+> git init
+(main) > echo "# meu repo" >> README.md
+(main) +1 > 
+```
+
+Edit README.md:
+```
+# Título do repositório
+Descrição do repositório
+```
+
+```
+(main) +1 > git status
+
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        README.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+```
+(main) +1 > git add README.md
+(main) +1 > git status
+
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   README.md
+```
