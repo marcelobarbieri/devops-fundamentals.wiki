@@ -289,3 +289,92 @@ To https://github.com/marcelobarbieri/MeuPrimeiroRepo.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
 ```
+
+# Adicionando múltiplos arquivos
+
+```
+> cd c:\dev\
+> git clone https://github.com/marcelobarbieri/OutroRepo.git
+
+Cloning into 'OutroRepo'...
+warning: You appear to have cloned an empty repository.
+```
+
+```
+> cd .\Outro Repo\
+(main) > echo "# Meu Primeiro README" >> README.md
+(main) + 1 > git status
+
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        README.md
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+```
+(main) +1 > dotnet new console
+
+The template "Console App" was created successfully.
+
+Processing post-creation actions...
+Restoring C:\dev\OutroRepo\OutroRepo.csproj:
+Restore complete (0.4s)
+
+Build succeeded in 1.3s
+Restore succeeded.
+```
+
+```
+> git add --all
+> git status 
+
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   OutroRepo.csproj
+        new file:   Program.cs
+        new file:   README.md
+        new file:   obj/OutroRepo.csproj.nuget.dgspec.json
+        new file:   obj/OutroRepo.csproj.nuget.g.props
+        new file:   obj/OutroRepo.csproj.nuget.g.targets
+        new file:   obj/project.assets.json
+        new file:   obj/project.nuget.cache
+```
+
+```
+> git commit -m "Iniciado o projeto"
+
+[main (root-commit) 46ccdae] Iniciado o Projeto
+ 8 files changed, 178 insertions(+)
+ create mode 100644 OutroRepo.csproj
+ create mode 100644 Program.cs
+ create mode 100644 README.md
+ create mode 100644 obj/OutroRepo.csproj.nuget.dgspec.json
+ create mode 100644 obj/OutroRepo.csproj.nuget.g.props
+ create mode 100644 obj/OutroRepo.csproj.nuget.g.targets
+ create mode 100644 obj/project.assets.json
+ create mode 100644 obj/project.nuget.cache
+```
+
+```
+> git push -u origin main
+
+Enumerating objects: 11, done.
+Counting objects: 100% (11/11), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (10/10), done.
+Writing objects: 100% (11/11), 2.59 KiB | 1.30 MiB/s, done.
+Total 11 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), done.
+To https://github.com/marcelobarbieri/OutroRepo.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
