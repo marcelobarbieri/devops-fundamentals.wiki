@@ -177,3 +177,64 @@ You are using a preview version of .NET. See: https://aka.ms/dotnet-support-poli
 Build succeeded in 2.5s
 Test run succeeded. Total: 1 Failed: 0 Passed: 1 Skipped: 0, Duration: 1.3s
 ```
+
+# Enviando o código do pacote para o GitHub
+
+```
+> cd c:\dev\MoneyExtension\
+
+> dotnet new gitignore
+The template "dotnet gitignore file" was created successfully.
+
+> git init
+Initialized empty Git repository in C:/Dev/MoneyExtension/.git/
+```
+
+Criar o repositório no GitHub (i.e., money-extensions)
+
+```
+> git add --all
+
+> git status
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   .gitignore
+        new file:   MoneyExtension.Tests/MSTestSettings.cs
+        new file:   MoneyExtension.Tests/MoneyExtension.Tests.csproj
+        new file:   MoneyExtension.Tests/MoneyExtensionTests.cs
+        new file:   MoneyExtension.sln
+        new file:   MoneyExtension/Money.cs
+        new file:   MoneyExtension/MoneyExtension.csproj
+
+> git commit -m "Finalizada a primeira versão"
+[main (root-commit) d633f06] Finalizada a primeira vers├úo
+ 7 files changed, 583 insertions(+)
+ create mode 100644 .gitignore
+ create mode 100644 MoneyExtension.Tests/MSTestSettings.cs
+ create mode 100644 MoneyExtension.Tests/MoneyExtension.Tests.csproj
+ create mode 100644 MoneyExtension.Tests/MoneyExtensionTests.cs
+ create mode 100644 MoneyExtension.sln
+ create mode 100644 MoneyExtension/Money.cs
+ create mode 100644 MoneyExtension/MoneyExtension.csproj
+
+> git remote add origin https://github.com/marcelobarbieri/money-extensions.git
+
+> git push -u origin main
+
+Enumerating objects: 11, done.
+Counting objects: 100% (11/11), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (11/11), done.
+Writing objects: 100% (11/11), 5.20 KiB | 5.20 MiB/s, done.
+Total 11 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), done.
+To https://github.com/marcelobarbieri/money-extensions.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+
