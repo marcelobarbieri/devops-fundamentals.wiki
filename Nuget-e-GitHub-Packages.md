@@ -443,7 +443,7 @@ MSBuild version 17.3.2+561848881 for .NET
 
 Será disponibilizar o arquivo *.nupkg dentro de **bin/Release** (i.e., BarbieriMoneyExtensions.1.0.0.nupkg)
 
-MoneyExtension/MoneyExtension/MoneyExtension.csproj:
+MoneyExtension/MoneyExtension/MoneyExtension.csproj (final):
 
 ```xml
 <Project Sdk="Microsoft.NET.Sdk">
