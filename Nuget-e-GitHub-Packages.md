@@ -475,3 +475,39 @@ MoneyExtension/MoneyExtension/MoneyExtension.csproj (final):
 </Project>
 
 ```
+
+# GitHub Secrets e NuGet Push
+ 
+Faz-se necessário obter uma chave do NuGet para conseguir fazer o *deployment* do GitHub para o NuGet
+- API Keys
+
+Create
+- Key Name
+- Expires In
+- Package Owner
+- Select Scopes (Push new packages and package versions)
+- Glob Pattern
+Copy Key
+
+GitHub
+- Settings
+- Secrets and variables
+- Actions
+- New repository secret (NUGET_TOKEN)
+- Add Secret
+
+```
+dotnet nuget push
+```
+
+```yml
+...
+
+    - name: Publish
+      run: dotnet nuget push "MoneyExtension/bin/Release/*.nupkg" -k ${{ secrets.NUGET_TOKEN }} -s https://api.nuget.org/v3/index.json
+
+```
+
+
+
+
