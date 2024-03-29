@@ -62,8 +62,8 @@ Build succeeded in 0.5s
 
 Restore complete (0.3s)
 You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy
-  MoneyExtension succeeded (1.9s) → MoneyExtension\bin\Debug\net9.0\MoneyExtension.dll
-  MoneyExtension.Tests succeeded (2.1s) → MoneyExtension.Tests\bin\Debug\net9.0\MoneyExtension.Tests.dll
+  MoneyExtension succeeded (1.9s) → MoneyExtension\bin\Debug\net6.0\MoneyExtension.dll
+  MoneyExtension.Tests succeeded (2.1s) → MoneyExtension.Tests\bin\Debug\net6.0\MoneyExtension.Tests.dll
 
 Build succeeded in 2.5s
 
@@ -77,8 +77,8 @@ Reference `..\MoneyExtension\MoneyExtension.csproj` added to the project.
 
 Restore complete (0.5s)
 You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy
-  MoneyExtension succeeded (0.2s) → MoneyExtension\bin\Debug\net9.0\MoneyExtension.dll
-  MoneyExtension.Tests succeeded (0.4s) → MoneyExtension.Tests\bin\Debug\net9.0\MoneyExtension.Tests.dll
+  MoneyExtension succeeded (0.2s) → MoneyExtension\bin\Debug\net6.0\MoneyExtension.dll
+  MoneyExtension.Tests succeeded (0.4s) → MoneyExtension.Tests\bin\Debug\net6.0\MoneyExtension.Tests.dll
 
 Build succeeded in 1.3s
 ```
@@ -123,8 +123,8 @@ public static class Money
 
 Restore complete (0.3s)
 You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy
-  MoneyExtension succeeded (1.6s) → MoneyExtension\bin\Debug\net9.0\MoneyExtension.dll
-  MoneyExtension.Tests succeeded (0.4s) → MoneyExtension.Tests\bin\Debug\net9.0\MoneyExtension.Tests.dll
+  MoneyExtension succeeded (1.6s) → MoneyExtension\bin\Debug\net6.0\MoneyExtension.dll
+  MoneyExtension.Tests succeeded (0.4s) → MoneyExtension.Tests\bin\Debug\net6.0\MoneyExtension.Tests.dll
 
 Build succeeded in 2.5s
 ```
@@ -153,8 +153,8 @@ public class MoneyExtensionTests
 
 Restore complete (0.2s)
 You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy
-  MoneyExtension succeeded (0.3s) → C:\Dev\MoneyExtension\MoneyExtension\bin\Debug\net9.0\MoneyExtension.dll
-  MoneyExtension.Tests succeeded (0.4s) → bin\Debug\net9.0\MoneyExtension.Tests.dll
+  MoneyExtension succeeded (0.3s) → C:\Dev\MoneyExtension\MoneyExtension\bin\Debug\net6.0\MoneyExtension.dll
+  MoneyExtension.Tests succeeded (0.4s) → bin\Debug\net6.0\MoneyExtension.Tests.dll
   MoneyExtension.Tests test succeeded (1.3s)
 
 Build succeeded in 2.5s
@@ -335,3 +335,111 @@ jobs:
     - name: Create the Package
       run: dotnet pack --configuration Release
 ```
+
+# Editar os detalhes do pacote
+
+Executar linhas de comando localmente para garantir o funcionamento antes de enviar para o GitHub
+
+```
+> cd c:\dev\MoneyExtension\
+
+> dotnet build --configuration Release
+Restore complete (0.6s)
+You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy
+  MoneyExtension succeeded (1.7s) → MoneyExtension\bin\Release\net6.0\MoneyExtension.dll
+  MoneyExtension.Tests succeeded (0.7s) → MoneyExtension.Tests\bin\Release\net6.0\MoneyExtension.Tests.dll
+
+Build succeeded in 3.1s
+```
+
+Notar a criação da pasta **Release** dentro de **c:\dev\MoneyExtension\MoneyExtension\Release\bin\net6\**:
+- *.deps.json
+- *.dll
+- *.pdb
+
+```
+> dotnet test
+Restore complete (0.3s)
+You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy
+  MoneyExtension succeeded (0.3s) → MoneyExtension\bin\Debug\net6.0\MoneyExtension.dll
+  MoneyExtension.Tests succeeded (0.4s) → MoneyExtension.Tests\bin\Debug\net6.0\MoneyExtension.Tests.dll
+  MoneyExtension.Tests test succeeded (1.3s)
+
+Build succeeded in 2.6s
+Test run succeeded. Total: 1 Failed: 0 Passed: 1 Skipped: 0, Duration: 1.3s
+
+> dotnet pack --configuration Release
+MSBuild version 17.3.2+561848881 for .NET
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  MoneyExtension -> C:\dev\MoneyExtension\MoneyExtension\bin\Release\net6.0\MoneyExtension.dll
+  Successfully created package 'C:\dev\MoneyExtension\MoneyExtension\bin\Release\MoneyExtension.1.0.0.nupkg'.
+```
+
+- Foi disponibilizado arquivo com a extensão *.1.0.0.0.nupkg dentro de bin/Release (i.e., MoneyExtension.1.0.0.nupkg)
+- Entender de onde vieram as informações do pacote
+- Criar um diretório **Media** na solução
+- Identificar o pacote final (i.e., MoneyExtension)
+- Incluir informações no *.csproj do projeto final
+
+MoneyExtension/MoneyExtension/MoneyExtension.csproj:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>BarbieriMoneyExtensions</PackageId>
+    <Version>1.0.0</Version>
+                    
+    <License>MIT</License>
+    <Authors>Marcelo Barbieri</Authors>
+    <Company>barbieri.dev</Company>
+    <PackageDescripton>Extension to convert decimal to integer</PackageDescripton>
+    <Description>Extension to convert decimal to integer</Description>
+    <RepositoryUrl>https://github.com/marcelobarbieri/money-extensions</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/marcelobarbieri/money-extensions</PackageProjectUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageTags>money;int;decimal;converter</PackageTags>
+    <Title>Money Extensions</Title>
+    <Summary>Extension to convert decimal to integer</Summary>
+
+  </PropertyGroup>
+</Project>
+
+```
+
+```xml
+<icon>https://baltaio.blob.core.windows.net/static/images/icons/flunt-icon.png</icon>
+<ReleaseNotes></ReleaseNotes>
+```
+
+```
+> dotnet pack --configuration Release
+```
+
+```xml
+...
+  <ItemGroup>
+    <None Include="..\Media\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+```
+
+> Disponibilizar o ícone no diretório
+
+```
+> dotnet pack --configuration Release
+
+MSBuild version 17.3.2+561848881 for .NET
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  MoneyExtension -> C:\dev\MoneyExtension\MoneyExtension\bin\Release\net6.0\MoneyExtension.dll
+  Successfully created package 'C:\dev\MoneyExtension\MoneyExtension\bin\Release\BarbieriMoneyExtensions.1.0.0.nupkg'.
+```
+
+Será disponibilizar o arquivo *.nupkg dentro de **bin/Release** (i.e., BarbieriMoneyExtensions.1.0.0.nupkg)
+
