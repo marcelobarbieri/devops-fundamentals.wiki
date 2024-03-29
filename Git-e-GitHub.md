@@ -496,3 +496,101 @@ branch 'main' set up to track 'origin/main'.
 
 > Não retroativo
 
+# Removendo arquivos do GitHub
+
+```
+> git pull
+
+Already up to date.
+```
+
+Excluir os arquivos locais manualmente:
+
+```
+> ii .
+```
+
+```
+> git status
+
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        deleted:    bin/Debug/net9.0/OutroRepo.deps.json
+        deleted:    bin/Debug/net9.0/OutroRepo.dll
+        deleted:    bin/Debug/net9.0/OutroRepo.exe
+        deleted:    bin/Debug/net9.0/OutroRepo.pdb
+        deleted:    bin/Debug/net9.0/OutroRepo.runtimeconfig.json
+        deleted:    obj/Debug/net9.0/.NETCoreApp,Version=v9.0.AssemblyAttributes.cs
+        deleted:    obj/Debug/net9.0/OutroRepo.AssemblyInfo.cs
+        deleted:    obj/Debug/net9.0/OutroRepo.AssemblyInfoInputs.cache
+        deleted:    obj/Debug/net9.0/OutroRepo.GeneratedMSBuildEditorConfig.editorconfig
+        deleted:    obj/Debug/net9.0/OutroRepo.GlobalUsings.g.cs
+        deleted:    obj/Debug/net9.0/OutroRepo.assets.cache
+        deleted:    obj/Debug/net9.0/OutroRepo.csproj.CoreCompileInputs.cache
+        deleted:    obj/Debug/net9.0/OutroRepo.csproj.FileListAbsolute.txt
+        deleted:    obj/Debug/net9.0/OutroRepo.dll
+        deleted:    obj/Debug/net9.0/OutroRepo.genruntimeconfig.cache
+        deleted:    obj/Debug/net9.0/OutroRepo.pdb
+        deleted:    obj/Debug/net9.0/OutroRepo.sourcelink.json
+        deleted:    obj/Debug/net9.0/apphost.exe
+        deleted:    obj/Debug/net9.0/ref/OutroRepo.dll
+        deleted:    obj/Debug/net9.0/refint/OutroRepo.dll
+        deleted:    obj/OutroRepo.csproj.nuget.dgspec.json
+        deleted:    obj/OutroRepo.csproj.nuget.g.props
+        deleted:    obj/OutroRepo.csproj.nuget.g.targets
+        deleted:    obj/project.assets.json
+        deleted:    obj/project.nuget.cache
+```
+
+```
+> git add --all
+> git commit -m "Removido bin e obj"
+
+[main 9d9bf2e] Removido bin e obj
+ 25 files changed, 267 deletions(-)
+ delete mode 100644 bin/Debug/net9.0/OutroRepo.deps.json
+ delete mode 100644 bin/Debug/net9.0/OutroRepo.dll
+ delete mode 100644 bin/Debug/net9.0/OutroRepo.exe
+ delete mode 100644 bin/Debug/net9.0/OutroRepo.pdb
+ delete mode 100644 bin/Debug/net9.0/OutroRepo.runtimeconfig.json
+ delete mode 100644 obj/Debug/net9.0/.NETCoreApp,Version=v9.0.AssemblyAttributes.cs
+ delete mode 100644 obj/Debug/net9.0/OutroRepo.AssemblyInfo.cs
+ delete mode 100644 obj/Debug/net9.0/OutroRepo.AssemblyInfoInputs.cache
+ delete mode 100644 obj/Debug/net9.0/OutroRepo.GeneratedMSBuildEditorConfig.editorconfig
+ delete mode 100644 obj/Debug/net9.0/OutroRepo.GlobalUsings.g.cs
+ delete mode 100644 obj/Debug/net9.0/OutroRepo.assets.cache
+ delete mode 100644 obj/Debug/net9.0/OutroRepo.csproj.CoreCompileInputs.cache
+ delete mode 100644 obj/Debug/net9.0/OutroRepo.csproj.FileListAbsolute.txt
+ delete mode 100644 obj/Debug/net9.0/OutroRepo.dll
+ delete mode 100644 obj/Debug/net9.0/OutroRepo.genruntimeconfig.cache
+ delete mode 100644 obj/Debug/net9.0/OutroRepo.pdb
+ delete mode 100644 obj/Debug/net9.0/OutroRepo.sourcelink.json
+ delete mode 100644 obj/Debug/net9.0/apphost.exe
+ delete mode 100644 obj/Debug/net9.0/ref/OutroRepo.dll
+ delete mode 100644 obj/Debug/net9.0/refint/OutroRepo.dll
+ delete mode 100644 obj/OutroRepo.csproj.nuget.dgspec.json
+ delete mode 100644 obj/OutroRepo.csproj.nuget.g.props
+ delete mode 100644 obj/OutroRepo.csproj.nuget.g.targets
+ delete mode 100644 obj/project.assets.json
+ delete mode 100644 obj/project.nuget.cache
+```
+
+```
+> git push -u origin main
+
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (2/2), 236 bytes | 236.00 KiB/s, done.
+Total 2 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/marcelobarbieri/OutroRepo.git
+   546e75a..9d9bf2e  main -> main
+branch 'main' set up to track 'origin/main'.
+PS C:\dev\OutroRepo>
+```
