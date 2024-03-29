@@ -594,3 +594,72 @@ To https://github.com/marcelobarbieri/OutroRepo.git
 branch 'main' set up to track 'origin/main'.
 PS C:\dev\OutroRepo>
 ```
+
+# Entendendo as Branchs
+
+> Ramificação
+
+> Estratégias de Branch
+
+```
+> git branch
+
+* main
+```
+
+Trocar de branch:
+
+```
+> git checkout -b create-new-user
+> git branch
+
+* create-new-user
+  main
+```
+
+Make a change in the file **Program.cs**
+
+```
+git status
+
+On branch create-new-user
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   Program.cs
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        OutroRepo.sln
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+```
+> git add --all
+> git commit -m "Adicionado criação de usuário"
+
+[create-new-user 8e6d7ae] Adicionado cria├º├úo de usu├írio
+ 2 files changed, 26 insertions(+)
+ create mode 100644 OutroRepo.sln
+```
+
+```
+> git push -u origin create-new-user
+
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), 979 bytes | 489.00 KiB/s, done.
+Total 4 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote:
+remote: Create a pull request for 'create-new-user' on GitHub by visiting:
+remote:      https://github.com/marcelobarbieri/OutroRepo/pull/new/create-new-user
+remote:
+To https://github.com/marcelobarbieri/OutroRepo.git
+ * [new branch]      create-new-user -> create-new-user
+branch 'create-new-user' set up to track 'origin/create-new-user'.
+```
+
+
