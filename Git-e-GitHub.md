@@ -662,4 +662,20 @@ To https://github.com/marcelobarbieri/OutroRepo.git
 branch 'create-new-user' set up to track 'origin/create-new-user'.
 ```
 
+# Entendendo os Pull Requests
+
+> GitHub
+
+# Revisando os Pull Requests
+
+Adicionar o revisor
+Adicionar comentários
+Conflito no merge request
+
+Branchs:
+- Dev
+- QA
+- Main
+
+Pode-se criar branchs a partir de outras branchs com **git checkout -b <name>**
 
