@@ -238,4 +238,41 @@ Passos:
 Ferramenta (externa)
 - GitHub Actions 
 
+# Iniciando o Workflow
 
+> Evitar múltiplos projetos dentro de um mesmo repositório
+
+GitHub Actions
+- Leitura e interpretação dos arquivos *.yml dentro da pasta .github/workflows para fazer o deployment (.e., .github/workflows/main.yml)
+
+Garantir que esteja com as últimas versões:
+
+```
+> git pull
+Already up to date.
+
+> code .
+```
+
+New file: **.github/workflows/main.yml**:
+
+```yml
+name: Build and deploy package
+
+on:
+    push:
+        branches:
+            -main
+
+jobs:
+    build-and-deploy:
+        runs-on: ubuntu-latest
+```
+
+Extensions:
+- GitHub Actions
+- indent-rainbow
+
+> runs-on: ubuntu-latest
+
+> runs-on: windows-latest
