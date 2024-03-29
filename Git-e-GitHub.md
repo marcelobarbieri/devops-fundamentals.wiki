@@ -378,3 +378,121 @@ To https://github.com/marcelobarbieri/OutroRepo.git
  * [new branch]      main -> main
 branch 'main' set up to track 'origin/main'.
 ```
+
+# Utilizando o GitIgnore
+
+```
+> dotnet build
+
+Restore complete (0.2s)
+You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy
+  OutroRepo succeeded (4.3s) → bin\Debug\net9.0\OutroRepo.dll
+
+Build succeeded in 4.7s
+```
+
+```
+> git add --all
+> git status 
+
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   bin/Debug/net9.0/OutroRepo.deps.json
+        new file:   bin/Debug/net9.0/OutroRepo.dll
+        new file:   bin/Debug/net9.0/OutroRepo.exe
+        new file:   bin/Debug/net9.0/OutroRepo.pdb
+        new file:   bin/Debug/net9.0/OutroRepo.runtimeconfig.json
+        new file:   obj/Debug/net9.0/.NETCoreApp,Version=v9.0.AssemblyAttributes.cs
+        new file:   obj/Debug/net9.0/OutroRepo.AssemblyInfo.cs
+        new file:   obj/Debug/net9.0/OutroRepo.AssemblyInfoInputs.cache
+        new file:   obj/Debug/net9.0/OutroRepo.GeneratedMSBuildEditorConfig.editorconfig
+        new file:   obj/Debug/net9.0/OutroRepo.GlobalUsings.g.cs
+        new file:   obj/Debug/net9.0/OutroRepo.assets.cache
+        new file:   obj/Debug/net9.0/OutroRepo.csproj.CoreCompileInputs.cache
+        new file:   obj/Debug/net9.0/OutroRepo.csproj.FileListAbsolute.txt
+        new file:   obj/Debug/net9.0/OutroRepo.dll
+        new file:   obj/Debug/net9.0/OutroRepo.genruntimeconfig.cache
+        new file:   obj/Debug/net9.0/OutroRepo.pdb
+        new file:   obj/Debug/net9.0/OutroRepo.sourcelink.json
+        new file:   obj/Debug/net9.0/apphost.exe
+        new file:   obj/Debug/net9.0/ref/OutroRepo.dll
+        new file:   obj/Debug/net9.0/refint/OutroRepo.dll
+```
+
+```
+> git commit -m "Jeito errado de comitar"
+
+[main 6b35721] Jeito errado de comitar
+ 20 files changed, 101 insertions(+)
+ create mode 100644 bin/Debug/net9.0/OutroRepo.deps.json
+ create mode 100644 bin/Debug/net9.0/OutroRepo.dll
+ create mode 100644 bin/Debug/net9.0/OutroRepo.exe
+ create mode 100644 bin/Debug/net9.0/OutroRepo.pdb
+ create mode 100644 bin/Debug/net9.0/OutroRepo.runtimeconfig.json
+ create mode 100644 obj/Debug/net9.0/.NETCoreApp,Version=v9.0.AssemblyAttributes.cs
+ create mode 100644 obj/Debug/net9.0/OutroRepo.AssemblyInfo.cs
+ create mode 100644 obj/Debug/net9.0/OutroRepo.AssemblyInfoInputs.cache
+ create mode 100644 obj/Debug/net9.0/OutroRepo.GeneratedMSBuildEditorConfig.editorconfig
+ create mode 100644 obj/Debug/net9.0/OutroRepo.GlobalUsings.g.cs
+ create mode 100644 obj/Debug/net9.0/OutroRepo.assets.cache
+ create mode 100644 obj/Debug/net9.0/OutroRepo.csproj.CoreCompileInputs.cache
+ create mode 100644 obj/Debug/net9.0/OutroRepo.csproj.FileListAbsolute.txt
+ create mode 100644 obj/Debug/net9.0/OutroRepo.dll
+ create mode 100644 obj/Debug/net9.0/OutroRepo.genruntimeconfig.cache
+ create mode 100644 obj/Debug/net9.0/OutroRepo.pdb
+ create mode 100644 obj/Debug/net9.0/OutroRepo.sourcelink.json
+ create mode 100644 obj/Debug/net9.0/apphost.exe
+ create mode 100644 obj/Debug/net9.0/ref/OutroRepo.dll
+ create mode 100644 obj/Debug/net9.0/refint/OutroRepo.dll
+```
+
+```
+> git push -u origin main
+
+Enumerating objects: 27, done.
+Counting objects: 100% (27/27), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (21/21), done.
+Writing objects: 100% (25/25), 74.18 KiB | 6.74 MiB/s, done.
+Total 25 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (3/3), completed with 2 local objects.
+To https://github.com/marcelobarbieri/OutroRepo.git
+   46ccdae..6b35721  main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+```
+> git new gitignore
+
+The template "dotnet gitignore file" was created successfully.
+```
+
+```
+> git add --all
+> git commit -m "Adicionado gitignore"
+
+[main 546e75a] Adicionado gitignore
+ 1 file changed, 484 insertions(+)
+ create mode 100644 .gitignore
+```
+
+```
+> git push -u origin main
+
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 3.65 KiB | 3.65 MiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/marcelobarbieri/OutroRepo.git
+   6b35721..546e75a  main -> main
+branch 'main' set up to track 'origin/main'.
+```
+
+> Não retroativo
+
