@@ -104,3 +104,76 @@ Build succeeded in 1.3s
 
 # Escrevendo o código do pacote
 
+```
+> cd c:\dev\MoneyExtension\
+> code .
+```
+
+MoneyExtension\Money.cs:
+
+```csharp
+namespace MoneyExtension;
+
+public static class Money
+{
+    public static int ToCents(decimal amount)
+    {
+        if (amount <= 0)
+            return 0;
+
+        var text = amount
+            .ToString("N2")
+            .Replace(",","")
+            .Replace(".","");
+            
+        if (string.IsNullOrEmpty(text))
+            return 0;
+        
+        int.TryParse(text, out var result);
+        return result;
+    }
+}
+```
+
+```
+> dotnet build
+
+Restore complete (0.3s)
+You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy
+  MoneyExtension succeeded (1.6s) → MoneyExtension\bin\Debug\net9.0\MoneyExtension.dll
+  MoneyExtension.Tests succeeded (0.4s) → MoneyExtension.Tests\bin\Debug\net9.0\MoneyExtension.Tests.dll
+
+Build succeeded in 2.5s
+```
+
+MoneyExtension.Tests\MoneyExtensionTests.cs:
+
+```csharp
+namespace MoneyExtension.Tests;
+
+[TestClass]
+public class MoneyExtensionTests
+{
+    [TestMethod]
+    public void ShouldConvertDecimalToInt()
+    {
+        decimal valor = 279.98M;
+        var cents = valor.ToCents();
+        Assert.AreEqual(27998, cents);
+    }
+}
+```
+
+```
+> cd .\MoneyExtension.Tests\
+> dotnet test
+
+Restore complete (0.2s)
+You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy
+  MoneyExtension succeeded (0.3s) → C:\Dev\MoneyExtension\MoneyExtension\bin\Debug\net9.0\MoneyExtension.dll
+  MoneyExtension.Tests succeeded (0.4s) → bin\Debug\net9.0\MoneyExtension.Tests.dll
+  MoneyExtension.Tests test succeeded (1.3s)
+
+Build succeeded in 2.5s
+Test run succeeded. Total: 1 Failed: 0 Passed: 1 Skipped: 0, Duration: 1.3s
+```
