@@ -229,3 +229,63 @@ Changes to be committed:
   (use "git rm --cached <file>..." to unstage)
         new file:   README.md
 ```
+
+# Utilizando o comando Git Push
+
+```
+(main) +1 > git commit -m "Adicionado README do repositório"
+
+[main (root-commit) eff6b60] Adicionado README do reposit├│rio
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 README.md
+```
+
+```
+(main) > git status
+
+On branch main
+nothing to commit, working tree clean
+```
+
+```
+(main) > git push
+
+fatal: No configured push destination.
+Either specify the URL from the command-line or configure a remote repository using
+
+    git remote add <name> <url>
+
+and then push using the remote name
+
+    git push <name>
+```
+
+```
+(main) > git remote add origin https://github.com/marcelobarbieri/MeuPrimeiroRepo.git
+```
+
+```
+(main) > git push
+
+fatal: The current branch main has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin main
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+```
+
+```
+(main) > git push -u origin main
+
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 302 bytes | 151.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To https://github.com/marcelobarbieri/MeuPrimeiroRepo.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+```
