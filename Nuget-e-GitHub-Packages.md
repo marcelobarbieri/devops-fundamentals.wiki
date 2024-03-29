@@ -237,4 +237,22 @@ To https://github.com/marcelobarbieri/money-extensions.git
 branch 'main' set up to track 'origin/main'.
 ```
 
+# Melhores práticas no deploy do pacote
+
+> Nunca utilizar o build local (**dotnet build**) pois carrega muitos recursos desnecessários ao ambiente produtivo para escala de máquina ou de capacidade
+
+> Não executar os testes finais somente na máquina local
+
+Passos:
+1. Pegar o código
+2. Subir uma máquina (kernel puro, o mais básico possível)
+3. Copiar o código
+4. Build
+5. Testar
+6. Publicar
+7. Excluir a máquina
+
+Ferramenta (externa)
+- GitHub Actions 
+
 
