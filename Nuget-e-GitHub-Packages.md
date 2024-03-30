@@ -782,7 +782,7 @@ O código anterior para ser publicado no NuGet ficou da seguinte forma:
 
 Agora o source será alterado para o GitHub Packages com a url abaixo:
 
-[https://nuget.pkg.github.com/<Organization>/index.json](https://nuget.pkg.github.com/<Organization>/index.json)
+https://nuget.pkg.github.com/<ORGANIZATION\>/index.json
 
 Para verificar as fontes cadastradas:
 
