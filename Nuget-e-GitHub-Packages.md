@@ -592,3 +592,61 @@ branch 'main' set up to track 'origin/main'.
 
 ![image](https://github.com/marcelobarbieri/devops-fundamentals/assets/86416342/e5a9cc78-4228-4d80-b566-5e9506171a37)
 
+```
+> cd c:\dev\
+> dotnet new console -o TestMoneyExtension
+> cd .\TestMoneyExtension\
+> git init
+> git remote add origin https://github.com/marcelobarbieri/money-extensions-test.git
+> dotnet add package BarbieriMoneyExtensions --version 1.0.0
+
+Build succeeded in 0.3s
+info : X.509 certificate chain validation will use the default trust store selected by .NET for code signing.
+info : X.509 certificate chain validation will use the default trust store selected by .NET for timestamping.
+info : Adding PackageReference for package 'BarbieriMoneyExtensions' into project 'C:\dev\TestMoneyExtension\TestMoneyExtension.csproj'.
+info : Restoring packages for C:\dev\TestMoneyExtension\TestMoneyExtension.csproj...
+info :   GET https://api.nuget.org/v3-flatcontainer/barbierimoneyextensions/index.json
+info :   OK https://api.nuget.org/v3-flatcontainer/barbierimoneyextensions/index.json 646ms
+info :   GET https://api.nuget.org/v3-flatcontainer/barbierimoneyextensions/1.0.0/barbierimoneyextensions.1.0.0.nupkg
+info :   OK https://api.nuget.org/v3-flatcontainer/barbierimoneyextensions/1.0.0/barbierimoneyextensions.1.0.0.nupkg 631ms
+info : Installed BarbieriMoneyExtensions 1.0.0 from https://api.nuget.org/v3/index.json to C:\Users\marce\.nuget\packages\barbierimoneyextensions\1.0.0 with content hash Bsw3XEZtD91WRXa2q/1dwnVeVQhh3sXvlxnKSh9lRko2PfQfJblylpR2eYXJ4tEXvjwCLEIggAfY73JEk/6Afw==.
+info :   GET https://api.nuget.org/v3/vulnerabilities/index.json
+info :   OK https://api.nuget.org/v3/vulnerabilities/index.json 63ms
+info :   GET https://api.nuget.org/v3-vulnerabilities/2024.03.29.05.40.43/vulnerability.base.json
+info :   GET https://api.nuget.org/v3-vulnerabilities/2024.03.29.05.40.43/2024.03.29.23.40.49/vulnerability.update.json
+info :   OK https://api.nuget.org/v3-vulnerabilities/2024.03.29.05.40.43/vulnerability.base.json 84ms
+info :   OK https://api.nuget.org/v3-vulnerabilities/2024.03.29.05.40.43/2024.03.29.23.40.49/vulnerability.update.json 602ms
+info : Package 'BarbieriMoneyExtensions' is compatible with all the specified frameworks in project 'C:\dev\TestMoneyExtension\TestMoneyExtension.csproj'.
+info : PackageReference for package 'BarbieriMoneyExtensions' version '1.0.0' added to file 'C:\dev\TestMoneyExtension\TestMoneyExtension.csproj'.
+info : Writing assets file to disk. Path: C:\dev\TestMoneyExtension\obj\project.assets.json
+log  : Restored C:\dev\TestMoneyExtension\TestMoneyExtension.csproj (in 2.94 sec).
+```
+
+TestMoneyExtension.csproj:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BarbieriMoneyExtensions" Version="1.0.0" />
+  </ItemGroup>
+
+</Project>
+
+```
+
+Program.cs:
+
+```c#
+using MoneyExtension;
+
+var valor = 279.98M;
+var cents = valor.ToCents();
+```
