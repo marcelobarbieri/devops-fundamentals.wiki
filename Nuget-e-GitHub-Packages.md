@@ -312,7 +312,7 @@ name: Build and deploy package
 on:
   push:
     branches:
-      -main
+      - main
 
 jobs:
   build-and-deploy:
@@ -518,7 +518,7 @@ name: Build and deploy package
 on:
   push:
     branches:
-      -main
+      - main
 
 jobs:
   build-and-deploy:
@@ -545,5 +545,48 @@ jobs:
       run: dotnet nuget push "MoneyExtension/bin/Release/*.nupkg" -k ${{ secrets.NUGET_TOKEN }} -s https://api.nuget.org/v3/index.json
 
 ```
+# Publicando o pacote com GitHub Actions
 
+```
+> git add --all
+> git status
+
+error: did you mean `--all` (with two dashes)?
+PS C:\dev\MoneyExtension> git add --all
+PS C:\dev\MoneyExtension> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        new file:   .github/workflows/main.yml
+        new file:   Media/icon.png
+        modified:   MoneyExtension.Tests/MoneyExtension.Tests.csproj
+        modified:   MoneyExtension/MoneyExtension.csproj
+        new file:   global.json
+
+> git commit -m "Iniciando a publicação"
+
+[main f746d87] Iniciando a publica├º├úo
+ 5 files changed, 55 insertions(+), 2 deletions(-)
+ create mode 100644 .github/workflows/main.yml
+ create mode 100644 Media/icon.png
+ create mode 100644 global.json
+
+> git push -u origin main
+
+Enumerating objects: 17, done.
+Counting objects: 100% (17/17), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (8/8), done.
+Writing objects: 100% (12/12), 47.30 KiB | 15.76 MiB/s, done.
+Total 12 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/marcelobarbieri/money-extensions.git
+   d633f06..f746d87  main -> main
+branch 'main' set up to track 'origin/main'.
+
+```
+
+![](./Assets/Images/Image001.png)
 
