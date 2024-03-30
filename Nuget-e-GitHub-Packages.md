@@ -803,3 +803,39 @@ Etapas:
 2. Baixar o pacote.
 
 https://nuget.pkg.github.com/marcelobarbieri/index.json
+
+# Utilizando GitHub Tokens para autenticação
+
+.github/workflows/main.yml:
+
+```yml
+name: Build and deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@main
+
+    - name: Set up .NET Core
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '6.0.x'    
+
+    - name: Build with dotnet
+      run: dotnet build --configuration Release
+    
+    - name: Create the Package
+      run: dotnet pack --configuration Release
+
+    - name: Publish
+      run: dotnet nuget push "bin/Release/*.nupkg" -k ${{ secrets.GITHUB_TOKEN }} -s https://nuget.pkg.github.com/marcelobarbieri/index.json 
+```
+
+
