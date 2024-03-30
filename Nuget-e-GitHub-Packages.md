@@ -722,3 +722,20 @@ O **deployment** automatizado ainda não ocorreu pois as alterações não foram
 - Merge pull request
 - Actions: Build and deploy
 - NuGet
+
+# Apresentando o GitHub Packages
+
+# Criando o repositório do pacote
+
+Criar um repositório privado (i.e., my-custom-private-package)
+
+```
+> cd c:\dev\
+> git clone https://github.com/marcelobarbieri/my-custom-private-package.git MyCustomPrivatePackage
+> cd .\MyCustomPrivatePackage\
+> dotnet new classlib 
+> dotnet new gitignore
+> git add -all
+> git commit -m "Versao 1"
+> git push -u origin main
+```
