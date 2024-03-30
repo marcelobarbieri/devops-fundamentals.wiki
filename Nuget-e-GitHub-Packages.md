@@ -795,3 +795,11 @@ Registered Sources:
   2.  Microsoft Visual Studio Offline Packages [Enabled]
       C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
 ```
+
+# Inspecionando os sources do NuGet
+
+Etapas:
+1. Enviar o pacote para uma fonte específica;
+2. Baixar o pacote.
+
+https://nuget.pkg.github.com/marcelobarbieri/index.json
