@@ -718,7 +718,7 @@ O **deployment** automatizado ainda não ocorreu pois as alterações não foram
 
 > O desenvolvimento não deve ocorrer diretamente na branch main, mas em branchs ramificadas
 
-Compare & pull request
-Merge pull request
-Actions: Build and deploy
-NuGet
+- Compare & pull request
+- Merge pull request
+- Actions: Build and deploy
+- NuGet
