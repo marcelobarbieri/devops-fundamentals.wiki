@@ -590,3 +590,5 @@ branch 'main' set up to track 'origin/main'.
 
 ![](./Assets/Images/Image001.png)
 
+![image](https://github.com/marcelobarbieri/devops-fundamentals/assets/86416342/e5a9cc78-4228-4d80-b566-5e9506171a37)
+
