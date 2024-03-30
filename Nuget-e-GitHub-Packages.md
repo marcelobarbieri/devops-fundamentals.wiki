@@ -739,3 +739,59 @@ Criar um repositório privado (i.e., my-custom-private-package)
 > git commit -m "Versao 1"
 > git push -u origin main
 ```
+
+# Entendendo os sources do NuGet
+
+```
+> code .
+```
+
+Create a new file **.github/workflows/main.yml**
+
+MyCustomPrivatePackage.csproj:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>MyCustomPrivatePackage</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Marcelo Barbieri</Authors>
+    <Company>barbieri.dev</Company>
+    <PackageDescription>Meu Pacote de Exemplo</PackageDescription>
+    <RepositoryUrl>https://github.com/marcelobarbieri/my-custom-private-package</RepositoryUrl>
+  </PropertyGroup>
+
+</Project>
+```
+
+```
+> dotnet build --configuration Release
+> dotnet pack --configuration Release
+```
+
+O código anterior para ser publicado no NuGet ficou da seguinte forma:
+
+```
+> dotnet nuget push "bin/Release/*.nupkg" -s nuget --skip-duplicate
+```
+
+Agora o source será alterado para o GitHub Packages com a url abaixo:
+
+https://nuget.pkg.github.com/<Organization>/index.json
+
+Para verificar as fontes cadastradas:
+
+```
+> dotnet nuget list source
+
+Registered Sources:
+  1.  nuget.org [Enabled]
+      https://api.nuget.org/v3/index.json
+  2.  Microsoft Visual Studio Offline Packages [Enabled]
+      C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
+```
