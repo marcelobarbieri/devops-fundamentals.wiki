@@ -650,3 +650,75 @@ using MoneyExtension;
 var valor = 279.98M;
 var cents = valor.ToCents();
 ```
+
+# Atualizando o pacote
+
+```
+> cd c:\dev\MoneyExtension
+
+> git pull
+Already up to date.
+
+> git checkout -b change-var-names
+Switched to a new branch 'change-var-names'
+```
+
+MoneyExtension/MoneyExtension/Money.cs:
+
+```
+namespace MoneyExtension;
+
+public static class Money
+{
+    public static int ToCents(this decimal amount)
+    {
+        if (amount <= 0)
+            return 0;
+
+        var value = amount
+            .ToString("N2")
+            .Replace(",","")
+            .Replace(".","");
+            
+        if (string.IsNullOrEmpty(value))
+            return 0;
+        
+        int.TryParse(value, out var result);
+        return result;
+    }
+}
+```
+
+MoneyExtension/MoneyExtension/MoneyExtension.csproj
+
+```xml
+...
+    <Version>1.0.1</Version>
+...
+```
+
+```
+> dotnet clean
+> dotnet build
+> dotnet test
+> dotnet build --configuration Release
+> dotnet pack --configuration Release
+/bin/Release/BarbieriMoneyExtensions.1.0.1.nupkg
+
+> git add --all
+> git commit -m "Finalizado troca de nomes"
+> git push -u origin change-var-names
+```
+
+# Publicando uma atualização do pacote
+
+Observar que nos *Action* existe somente um workflow criado anteriormente (i.e., Iniciando a publicação) e que no NuGet o pacote continua na versão 1.0.0
+
+O **deployment** automatizado ainda não ocorreu pois as alterações não foram mescladas com a **branch main**.
+
+> O desenvolvimento não deve ocorrer diretamente na branch main, mas em branchs ramificadas
+
+Compare & pull request
+Merge pull request
+Actions: Build and deploy
+NuGet
