@@ -846,3 +846,6 @@ git commit -m "Adicionado Workflow"
 git push -u origin main
 ```
 
+Importante:
+- Utilizar nome de pacote que não existe (i.e., inserir GUID na nomenclatura)
+- Utilizar repositório da organização
