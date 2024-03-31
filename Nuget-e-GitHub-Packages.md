@@ -846,6 +846,9 @@ git commit -m "Adicionado Workflow"
 git push -u origin main
 ```
 
+Será executado o build/deploy nos Actions com a publicação do pacote.
+
+
 Importante:
 - Utilizar nome de pacote que não existe (i.e., inserir GUID na nomenclatura)
 - Utilizar repositório da organização
