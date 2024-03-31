@@ -1104,3 +1104,9 @@ jobs:
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
+
+```
+> git add --all
+> git commit -m "Commit"
+> git push -u origin main
+```
