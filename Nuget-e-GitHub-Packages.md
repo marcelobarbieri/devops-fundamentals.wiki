@@ -852,3 +852,33 @@ Será executado o build/deploy nos Actions com a publicação do pacote.
 Importante:
 - Utilizar nome de pacote que não existe (i.e., inserir GUID na nomenclatura)
 - Utilizar repositório da organização
+
+# Adicionando o GitHub Packages como source no NuGet
+
+Como o pacote é privado não é possível encontra-lo com o comando **dotnet add packages** pois 
+1. o source do NuGet não está instalado.
+2. não está autorizado
+
+```
+> dotnet nuget list source
+
+Registered Sources:
+  1.  nuget.org [Enabled]
+      https://api.nuget.org/v3/index.json
+  2.  Microsoft Visual Studio Offline Packages [Enabled]
+      C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
+
+> dotnet nuget add source https://nuget.pkg.github.com/ultimattebr/index.json --name "GitHub Ultimatte"
+
+Package source with Name: GitHub Ultimatte added successfully.
+
+> dotnet nuget list source
+
+Registered Sources:
+  1.  nuget.org [Enabled]
+      https://api.nuget.org/v3/index.json
+  2.  Microsoft Visual Studio Offline Packages [Enabled]
+      C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
+  3.  GitHub Ultimatte [Enabled]
+      https://nuget.pkg.github.com/ultimattebr/index.json
+```
