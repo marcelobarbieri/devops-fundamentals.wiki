@@ -905,8 +905,8 @@ Criação do NuGet.Config na raiz da aplicação:
   </packageSources>
   <packageSourceCredentials>
     <github>
-      <add key="Username" value="USERNAME" />
-      <add key="ClearTextPassword" value="TOKEN" />
+      <add key="Username" value="marcelo" />
+      <add key="ClearTextPassword" value="***substituir-por-GITHUB_TOKEN***" />
     </github>
   </packageSourceCredentials>
   <packageRestore>
