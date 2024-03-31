@@ -889,8 +889,24 @@ Nesta ordem:
 1. Arquivo **NuGet.config** na raiz da aplicação
 2. Arquivo **NuGet.global** para configuração global
 
+NuGet.Global at:
+
 ```
 %appdata%\NuGet\NuGet.Config
+```
+
+Create a token (PAT) at: **Profile | Settings | Developer Settings | Personal Access Tokens | Tokens Classic**
+
+Select scopes:
+- repo
+- workflow
+- write:packages
+- delete:packages
+
+> PAT - Personal Access Token
+
+```
+> dotnet new console -o MyCustomPackageTest -f net6.0
 ```
 
 Criação do NuGet.Config na raiz da aplicação:
@@ -910,4 +926,25 @@ Criação do NuGet.Config na raiz da aplicação:
     </packageSourceCredentials>
 </configuration>
 ```
-dotnet add package MyCustomPackage_1f643da4-0cc2-41aa-85af-d5809da5800c --version 1.0.1
+
+```
+> dotnet add package MyCustomPackage_1f643da4-0cc2-41aa-85af-d5809da5800c --version 1.0.1
+```
+
+*.csproj:
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MyCustomPackage_1f643da4-0cc2-41aa-85af-d5809da5800c" Version="1.0.1" />
+  </ItemGroup>
+
+</Project>
+```
