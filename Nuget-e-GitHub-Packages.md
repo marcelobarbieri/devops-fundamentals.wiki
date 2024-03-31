@@ -948,3 +948,22 @@ Criação do NuGet.Config na raiz da aplicação:
 
 </Project>
 ```
+
+# Dependências entre GitHub Packages
+
+Criação de um segundo pacote
+
+```
+> dotnet new classlib -o MySecondCustomPackage
+> cd MySecondCustomPackage
+> dotnet add package MyCustomPackage_1f643da4-0cc2-41aa-85af-d5809da5800c --version 1.0.0
+> dotnet new gitignore
+> git init
+```
+
+Criar um novo repositório na organização do GitHub
+
+```
+> git remote add origin https://github.com/ultimattebr/my-custom-package-2.git
+> git push -u origin main
+```
