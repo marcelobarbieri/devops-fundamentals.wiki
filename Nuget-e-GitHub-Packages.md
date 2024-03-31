@@ -967,3 +967,94 @@ Criar um novo repositório na organização do GitHub
 > git remote add origin https://github.com/ultimattebr/my-custom-package-2.git
 > git push -u origin main
 ```
+
+# Testando o Workflow
+
+Criar o arquivo **.github/workflows/main.yml**:
+
+```yml
+name: Build and deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@main
+
+    - name: Set up .NET Core
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '6.0.x'    
+
+    - name: Build with dotnet
+      run: dotnet build --configuration Release
+    
+    - name: Create the Package
+      run: dotnet pack --configuration Release
+
+    - name: Add Source      
+      run: dotnet nuget add source --username marcelobarbieri --password ${{ secrets.GITHUB_TOKEN }} --store-password-in-clear-text --name github "https://nuget.pkg.github.com/ultimattebr/index.json"
+
+    - name: Publish
+      run: dotnet nuget push "bin/Release/*.nupkg" --api-key ${{ secrets.GITHUB_TOKEN }} --source https://nuget.pkg.github.com/ultimattebr/index.json
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+*.csproj:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>MyCustomPackage_b25a9d4e-e238-452c-8f03-b6ab620935ea</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Marcelo Barbieri</Authors>
+    <Company>Ultimatte</Company>
+    <PackageDescription>Meu Pacote de Exemplo</PackageDescription>
+    <RepositoryUrl>https://github.com/ultimattebr/my-custom-package-2</RepositoryUrl>     
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MyCustomPackage_1f643da4-0cc2-41aa-85af-d5809da5800c" Version="1.0.0" />
+  </ItemGroup>
+
+</Project>
+
+```
+
+```
+> git add --all
+> git commit -m "Commit"
+> git push -u origin main
+```
+
+Actions:
+
+```
+Run dotnet build --configuration Release
+  dotnet build --configuration Release
+  shell: /usr/bin/bash -e {0}
+  env:
+    DOTNET_ROOT: /usr/share/dotnet
+  
+MSBuild version 17.9.6+a4ecab3[2](https://github.com/ultimattebr/my-custom-package-2/actions/runs/8501373196/job/23284216459#step:4:2)4 for .NET
+  Determining projects to restore...
+/home/runner/work/my-custom-package-2/my-custom-package-2/MySecondCustomPackage.csproj : error NU1101: Unable to find package MyCustomPackage_1f64[3](https://github.com/ultimattebr/my-custom-package-2/actions/runs/8501373196/job/23284216459#step:4:3)da4-0cc2-41aa-85af-d5809da5800c. No packages exist with this id in source(s): nuget.org [/home/runner/work/my-custom-package-2/my-custom-package-2/MySecondCustomPackage.sln]
+  Failed to restore /home/runner/work/my-custom-package-2/my-custom-package-2/MySecondCustomPackage.csproj (in 2[7](https://github.com/ultimattebr/my-custom-package-2/actions/runs/8501373196/job/23284216459#step:4:8)9 ms).
+
+Build FAILED.
+```
+
+Falhou porque a máquina criada não possui autorização no GitHub
+
