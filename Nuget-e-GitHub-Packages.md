@@ -882,3 +882,43 @@ Registered Sources:
   3.  GitHub Ultimatte [Enabled]
       https://nuget.pkg.github.com/ultimattebr/index.json
 ```
+
+# Adicionando pacotes do GitHub Package
+
+Nesta ordem:
+1. Arquivo **NuGet.config** na raiz da aplicação
+2. Arquivo **NuGet.global** para configuração global
+
+```
+%appdata%\NuGet\NuGet.Config
+```
+
+Criação do NuGet.Config na raiz da aplicação:
+
+```xml 
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
+    <add key="Microsoft Visual Studio Offline Packages" value="C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\" />
+    <add key="GitHub Ultimatte" value="https://nuget.pkg.github.com/ultimattebr/index.json" />
+  </packageSources>
+  <packageSourceCredentials>
+    <github>
+      <add key="Username" value="USERNAME" />
+      <add key="ClearTextPassword" value="TOKEN" />
+    </github>
+  </packageSourceCredentials>
+  <packageRestore>
+    <add key="enabled" value="True" />
+    <add key="automatic" value="True" />
+  </packageRestore>
+  <bindingRedirects>
+    <add key="skip" value="False" />
+  </bindingRedirects>
+  <packageManagement>
+    <add key="format" value="0" />
+    <add key="disabled" value="False" />
+  </packageManagement>
+</configuration>
+```
