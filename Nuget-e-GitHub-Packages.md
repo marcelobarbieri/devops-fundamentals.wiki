@@ -838,4 +838,11 @@ jobs:
       run: dotnet nuget push "bin/Release/*.nupkg" -k ${{ secrets.GITHUB_TOKEN }} -s https://nuget.pkg.github.com/marcelobarbieri/index.json 
 ```
 
+# Publicando pacotes no GitHub Packages
+
+```
+git add --all
+git commit -m "Adicionado Workflow"
+git push -u origin main
+```
 
