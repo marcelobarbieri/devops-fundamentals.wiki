@@ -898,27 +898,16 @@ Criação do NuGet.Config na raiz da aplicação:
 ```xml 
 <?xml version="1.0" encoding="utf-8"?>
 <configuration>
-  <packageSources>
-    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
-    <add key="Microsoft Visual Studio Offline Packages" value="C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\" />
-    <add key="GitHub Ultimatte" value="https://nuget.pkg.github.com/ultimattebr/index.json" />
-  </packageSources>
-  <packageSourceCredentials>
-    <github>
-      <add key="Username" value="marcelo" />
-      <add key="ClearTextPassword" value="***substituir-por-GITHUB_TOKEN***" />
-    </github>
-  </packageSourceCredentials>
-  <packageRestore>
-    <add key="enabled" value="True" />
-    <add key="automatic" value="True" />
-  </packageRestore>
-  <bindingRedirects>
-    <add key="skip" value="False" />
-  </bindingRedirects>
-  <packageManagement>
-    <add key="format" value="0" />
-    <add key="disabled" value="False" />
-  </packageManagement>
+    <packageSources>
+        <add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
+        <add key="github" value="https://nuget.pkg.github.com/ultimattebr/index.json" />        
+    </packageSources>
+    <packageSourceCredentials>
+        <github>
+            <add key="Username" value="marcelobarbieri" />
+            <add key="ClearTextPassword" value="*** substituir por GITHUB_TOKEN" />
+        </github>
+    </packageSourceCredentials>
 </configuration>
 ```
+dotnet add package MyCustomPackage_1f643da4-0cc2-41aa-85af-d5809da5800c --version 1.0.1
