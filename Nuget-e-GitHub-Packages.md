@@ -1058,3 +1058,49 @@ Build FAILED.
 
 Falhou porque a máquina criada não possui autorização no GitHub
 
+# Publicando pacotes com dependências privadas
+
+Add :
+```
+...
+    - name: Add GitHub Packages Source
+      run: dotnet nuget add source https://nuget.pkg.github.com/marcelobarbieri/index.json -n github -u marcelobarbieri -p ${{ secrets.GITHUB_TOKEN }} --store-password-in-clear-text
+..
+```
+
+main.yml (final):
+
+```yml
+name: Build and deploy
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@main
+
+    - name: Set up .NET Core
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '6.0.x'    
+
+    - name: Add Source      
+      run: dotnet nuget add source --username marcelobarbieri --password *** --store-password-in-clear-text  --name github  https://nuget.pkg.github.com/ultimattebr/index.json
+
+    - name: Build with dotnet
+      run: dotnet build --configuration Release
+
+    - name: Create the Package
+      run: dotnet pack --configuration Release
+
+    - name: Publish
+      run: dotnet nuget push "bin/Release/*.nupkg" --api-key ${{ secrets.GITHUB_TOKEN }} --source https://nuget.pkg.github.com/ultimattebr/index.json
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
