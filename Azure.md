@@ -27,8 +27,23 @@ Nuvem *versus* Hospedagem (nuvem possui muito mais recursos)
 
 # Resource Groups
 
-Criação de uma *rede* para hospedagem (i.e., API, banco de dados, armazenamento etc)
+Criação de uma *rede* para hospedagem (i.e., API, banco de dados, armazenamento etc) (benefício de uma latência menor etc)
 
+Criar um **Resource Group**:
+- Subscription
+- Resource group: blog
+- Region: (South America) Brazil South
+
+- Buttons: 
+  - Next: Tags >
+  - Next: Review + Create >
+  - Create
+
+# PAAS, IAAS e FAAS
+
+- AppServices (SAAS) ***
+- Virtual machines (IAAS) evitar por causa de gerenciamento de infra
+- Function App (FAAS)
 
 
 
