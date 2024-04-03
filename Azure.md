@@ -70,3 +70,10 @@ Zone redundancy
 Buttons:
 - Review + create
 - Create
+
+# Configurando o App Service
+
+Configuration
+- HTTP version 2.0
+
+Save
