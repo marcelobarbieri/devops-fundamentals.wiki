@@ -60,7 +60,13 @@ Instance Details
 
 Pricing plans
 - Linux Plan (Brazil South): devops-blog-app-service-plan
-- Pricing plan:
+- Pricing plan: Free F1
 
+# Service Plan e App Services
 
+Zone redundancy
+- Disabled
 
+Buttons:
+- Review + create
+- Create
