@@ -31,7 +31,7 @@ Criação de uma *rede* para hospedagem (i.e., API, banco de dados, armazenament
 
 Criar um **Resource Group**:
 - Subscription
-- Resource group: blog
+- Resource group: devops-blog
 - Region: (South America) Brazil South
 
 - Buttons: 
@@ -45,6 +45,22 @@ Criar um **Resource Group**:
 - Virtual machines (IAAS) evitar por causa de gerenciamento de infra
 - Function App (FAAS)
 
+# Criando um App Service
+
+Project Details
+- Subscription
+- Resource Group
+
+Instance Details
+- Name: barbieri-devops-blog
+- Publish: Code
+- Runtime stack: .NET 6 (LTS)
+- Operation System: Linux
+- Region: Brazil South
+
+Pricing plans
+- Linux Plan (Brazil South): devops-blog-app-service-plan
+- Pricing plan:
 
 
 
