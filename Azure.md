@@ -162,4 +162,148 @@ Time aggregation: Average
 
 > Return to Free F1 Dev/Test
 
+# Criando um repositório para publicar a API
+
+> GitHub: devops-blog
+
+```
+> cd c:\Dev\
+> git clone https://github.com/marcelobarbieri/devops-blog.git
+> cd .\devops-blog\
+> dotnet new web -f net6.0
+
+The template "ASP.NET Core Empty" was created successfully.
+
+Processing post-creation actions...
+Restoring C:\Dev\devops-blog\devops-blog.csproj:
+Restore complete (0.7s)
+
+Build succeeded in 2.5s
+Restore succeeded.
+
+> dotnet watch run
+
+dotnet watch 🔥 Hot reload enabled. For a list of supported edits, see https://aka.ms/dotnet/hot-reload.
+  💡 Press "Ctrl + R" to restart.
+dotnet watch 🔧 Building...
+Restore complete (0.2s)
+You are using a preview version of .NET. See: https://aka.ms/dotnet-support-policy
+  devops-blog succeeded (8.1s) → bin\Debug\net6.0\devops-blog.dll
+
+Build succeeded in 8.6s
+dotnet watch 🚀 Started
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: https://localhost:7026
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5157
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Dev\devops-blog\
+```
+
+https://localhost:7026/
+
+```
+Hello World!
+```
+
+```
+> dotnet new ignore
+> git add --all
+> git commit -m "Finalizada a API"
+> git push -u origin main
+```
+
+# Publicando a API
+
+> Começar pelo Azure
+
+- Resource Groups
+  - Deployment
+    - Deployment Center
+      - Source: Continuous Deployment (CI/CD) GitHub
+      - GitHub: Signed in as
+      - Organization:
+      - Repository:
+      - Branch: main
+      - Preview File
+
+```yml
+# Docs for the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
+# More GitHub Actions for Azure: https://github.com/Azure/actions
+
+name: Build and deploy ASP.Net Core app to Azure Web App - barbieri-devops-blog
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET Core
+        uses: actions/setup-dotnet@v1
+        with:
+          dotnet-version: '6.0.x'
+          include-prerelease: true
+
+      - name: Build with dotnet
+        run: dotnet build --configuration Release
+
+      - name: dotnet publish
+        run: dotnet publish -c Release -o ${{env.DOTNET_ROOT}}/myapp
+
+      - name: Upload artifact for deployment job
+        uses: actions/upload-artifact@v3
+        with:
+          name: .net-app
+          path: ${{env.DOTNET_ROOT}}/myapp
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: 'production'
+      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
+    permissions:
+      id-token: write #This is required for requesting the JWT
+
+    steps:
+      - name: Download artifact from build job
+        uses: actions/download-artifact@v3
+        with:
+          name: .net-app
+      
+      - name: Login to Azure
+        uses: azure/login@v1
+        with:
+          client-id: ${{ secrets.__clientidsecretname__ }}
+          tenant-id: ${{ secrets.__tenantidsecretname__ }}
+          subscription-id: ${{ secrets.__subscriptionidsecretname__ }}
+
+      - name: Deploy to Azure Web App
+        id: deploy-to-webapp
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: 'barbieri-devops-blog'
+          slot-name: 'production'
+          package: .
+```
+
+- Save
+
+> O workflow é criado no GitHub
+
+> A Action é criada e executada
+
+# Entendendo o processo de deployment
 
