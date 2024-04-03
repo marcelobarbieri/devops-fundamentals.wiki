@@ -10,3 +10,26 @@ Publicar API
 localhost | 127.0.0.1
 
 What Is My IP?
+
+# Hospedagem e Microsoft Azure
+
+Pesquisar por **azure conta gratuita**
+
+Início gratuito
+
+http://portal.azure.com/
+
+# Conhecendo o Portal
+
+Nuvem *versus* Hospedagem (nuvem possui muito mais recursos)
+
+> Atenção aos **Subscriptions** para avaliar as assinaturas e os custos envolvidos (pode-se definir o limite de gastos com **Spending Limit**).
+
+# Resource Groups
+
+Criação de uma *rede* para hospedagem (i.e., API, banco de dados, armazenamento etc)
+
+
+
+
+
