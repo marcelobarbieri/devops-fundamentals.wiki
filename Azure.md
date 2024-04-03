@@ -91,3 +91,75 @@ Save
 > Começar com máquinas com poucos recursos que possibilitem o escalonamento horizontal
 
 # Escala Manual
+
+- Scale out
+  - Instance count (until 3) Horizontal
+
+As máquinas sobem limpas (vazias):
+- sem memória 
+- sem armazenamento
+
+A aplicação não deve ficar autenticada em sessão
+
+# Escala Automática
+
+Scale up
+- Auto Scale: Manual  (Dev/Test)
+  - Tiers Free and Basics
+- Auto Scale: Rules, Elastic (Production)
+  - Tiers Premium and Standard
+  - Select Standard S1 to 
+
+Scale out
+- Options
+  - Manual scale
+  - Custom autoscale
+- Instance count (until 10) Horizontal
+- Custom autoscale
+  - Setting name: devops-blog-app-service-plan-autoscale
+  - Resource group: devops-blog  
+  - Instance count: 1
+  - Scale Condition
+    - Default
+      - Profile: Auto created default scale condition
+      - Scale mode: Scale based on a metric
+      - Instance limits
+        - Minimum: 1
+        - Maximum: 1
+        - Default: 1
+    - (+) Add a scale condition
+      - Profile: Black Friday Scale
+      - Scale mode: Scale based on a metric
+      - Rules
+        - (+) Add Rule
+         - Scale rule
+           - Metric source
+           - Resource Type
+           - Resource
+           - Criteria
+             - Metric namespace
+             - Metric name
+             - Operator
+             - Metric threshold to trigger scale action
+             - Duration
+             - Time grain
+             - Time graind statistic
+             - Time aggregation
+           - Action
+             - Operation
+             - Cool down
+             - Instance count
+Time aggregation: Average
+           - 
+
+      - Instance limits
+        - Minimum: 1
+        - Maximum: 1
+        - Default: 1
+      - Timezone: UTC 0
+      - Start date
+      - End date
+
+
+
+
