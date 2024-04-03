@@ -88,3 +88,6 @@ Save
 
 - Scale out (App Service plan) Horizontal (Quantidade de Máquinas)
 
+> Começar com máquinas com poucos recursos que possibilitem o escalonamento horizontal
+
+# Escala Manual
