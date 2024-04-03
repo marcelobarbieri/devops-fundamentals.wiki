@@ -77,3 +77,14 @@ Configuration
 - HTTP version 2.0
 
 Save
+
+# Escalonamento Vertical e Horizontal
+
+**App Service**
+
+- Scale up (App Service plan) Vertical (Recursos de Máquina)
+  - Change Service Plan to B1
+  - Button: Select
+
+- Scale out (App Service plan) Horizontal (Quantidade de Máquinas)
+
