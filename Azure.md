@@ -305,5 +305,11 @@ jobs:
 
 > A Action é criada e executada
 
+https://barbieri-devops-blog.azurewebsites.net
+
+```
+Hello World!
+```
+
 # Entendendo o processo de deployment
 
