@@ -354,6 +354,11 @@ Update DNS record
 
 http://dnschecker.org
 
+# Certificados Digitais e SSL
 
+https://letsencrypt.org/pt-br (free)
 
+or
+
+Buy App Service domain
     
