@@ -328,7 +328,7 @@ Qualquer alteração na aplicação será feito o build e deploy no Azure.
 > git push -u origin main
 ```
 
-![](./Assets/Images/image002.png)
+![](https://github.com/marcelobarbieri/devops-fundamentals/blob/main/Assets/Images/image002.png)
 
 https://barbieri-devops-blog.azurewebsites.net
 
