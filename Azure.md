@@ -333,3 +333,27 @@ Qualquer alteração na aplicação será feito o build e deploy no Azure.
 https://barbieri-devops-blog.azurewebsites.net
 
 ![](https://github.com/marcelobarbieri/devops-fundamentals/blob/main/Assets/Images/image003.png)
+
+# Adicionando Domínios Personalizados
+
+Registro DNS
+
+- Scale up to B1 to get Custom domains
+- Custom domains
+  - Add custom domain
+    - Domain provider: All other domain services
+    - Domain: 
+    - Hostname record type: A record
+    - DNS propagation
+      - Hostname availability
+      - Domain ownershipe
+        - TXT asuid
+        - A @
+
+Update DNS record
+
+http://dnschecker.org
+
+
+
+    
