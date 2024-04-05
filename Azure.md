@@ -332,6 +332,4 @@ Qualquer alteração na aplicação será feito o build e deploy no Azure.
 
 https://barbieri-devops-blog.azurewebsites.net
 
-```
-Hello my change is online!
-```
+![](https://github.com/marcelobarbieri/devops-fundamentals/blob/main/Assets/Images/image003.png)
