@@ -313,3 +313,25 @@ Hello World!
 
 # Entendendo o processo de deployment
 
+```
+> git pull
+> code .
+```
+
+Inspecionando **.github\workflows\*.yml** é possível observar a existencia de **secrets** criados no GitHub
+
+Qualquer alteração na aplicação será feito o build e deploy no Azure.
+
+```
+> git add --all
+> git commit -m "Commit"
+> git push -u origin main
+```
+
+![](./Assets/Images/image002.png)
+
+https://barbieri-devops-blog.azurewebsites.net
+
+```
+Hello my change is online!
+```
