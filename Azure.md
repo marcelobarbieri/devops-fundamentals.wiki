@@ -365,3 +365,7 @@ Get a Domain Certificate SSL
     
 # Comprando um certificado digital pelo Azure
 
+- Create App Service certificate 
+  - Standard (one domain)
+  - Wildcard (subdomains)
+
