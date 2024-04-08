@@ -356,9 +356,12 @@ http://dnschecker.org
 
 # Certificados Digitais e SSL
 
-https://letsencrypt.org/pt-br (free)
+At **Custom Domains** on **App Service** view that **SSL State** is **Not Secure**.
 
-or
+Get a Domain Certificate SSL
 
-Buy App Service domain
+- https://letsencrypt.org/pt-br (free), or
+- Buy App Service domain
     
+# Comprando um certificado digital pelo Azure
+
