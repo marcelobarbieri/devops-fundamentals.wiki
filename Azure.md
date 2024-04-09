@@ -426,4 +426,63 @@ AppService
 
 https://<dominio>
 
+# Entendendo o AppSettings
 
+> Application Settings
+
+AppSettings.json
+
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection":"VALOR LOCAL"
+  },
+  "Secrets":{
+    "JwtTokenSecret":"JWT TOKEN LOCAL",
+    "ApiKey":"API KEY LOCAL",
+    "PrivateKey":"PRIVATE KEY LOCAL"
+  },
+...
+```
+
+Program.cs
+```csharp
+...
+
+var connectionString = app.Configuration.GetConnectionString("DefaultConnection");
+
+var secrets = new Secrets();
+app.Configuration.GetSection("Secrets").Bind(secrets);
+
+...
+
+app.MapGet("/", () => new {
+    ConnectionString = connectionString,
+    Secrets = secrets
+});
+
+...
+
+public class Secrets
+{
+    public string JwtTokenSecret { get; set; } = string.Empty;
+    public string ApiKey { get; set; } = string.Empty;
+    public string PrivateKey {get; set; } = string.Empty;
+}
+```
+
+```
+> dotnet watch run
+```
+
+http://localhost:1799/
+
+```json
+{ "connectionStrings": "VALOR LOCAL", "Secrets":{ "jwtTokenSecret":"JWT TOKEN LOCAL", "apiKey":"API KEY LOCAL", "privateKey":"PRIVATE KEY LOCAL" }}
+```
+
+```
+git add --all
+git commit -m "AppSettings"
+git push -u origin main
+```
