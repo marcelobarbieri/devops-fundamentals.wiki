@@ -407,3 +407,23 @@ http://localhost:1799.well-known/pki-validation/godaddy.html
 - Actions
 - Key vaults
 
+# Testando o HTTPS SSL
+
+- Step 1: Store
+- Step 2: Verify
+- Step 3: Assign
+
+AppService
+- TLS/SSL settings
+  - Add TLS/SSL Binding
+    - Custom domain
+    - Upload PFX Certificate/ Import App Service Certificate
+    - Private Certificate Thumbprint: choose certificate
+    - TLS/SSL Type: SNI SSL
+- Settings
+  - Configuration
+    - HTTPS Only: On
+
+https://<dominio>
+
+
