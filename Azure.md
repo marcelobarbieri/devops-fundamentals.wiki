@@ -486,3 +486,27 @@ git add --all
 git commit -m "AppSettings"
 git push -u origin main
 ```
+
+# Entendendo as confirmações de produção
+
+- Action
+
+- Postman
+  
+GET https://<dominio>
+
+Response Body:
+
+```json
+{ 
+    "connectionStrings": "VALOR LOCAL", 
+    "secrets": { 
+        "jwtTokenSecret":"JWT TOKEN LOCAL", 
+        "apiKey":"API KEY LOCAL", 
+        "privateKey":"PRIVATE KEY LOCAL" 
+    }
+}
+```
+
+AppServices by environment (test/qa/production)
+
