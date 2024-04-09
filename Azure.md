@@ -510,3 +510,34 @@ Response Body:
 
 AppServices by environment (test/qa/production)
 
+# Trabalhando com ConnectionStrings no Azure
+
+AppService
+- Settings
+  - Configuration
+    - Application Settings
+    - Connection Strings
+      - + New connection string
+        - Name: DefaultConnection
+        - Value: CONNECTION STRING QUE ESTÁ NO AZURE 
+        - Type: SQLServer
+        - Deployment slot setting: No
+
+> Any changes to applications settings and connection strings will restart your application
+
+- Postman
+  
+GET https://<dominio>
+
+Response Body:
+
+```json
+{ 
+    "connectionStrings": "CONNECTION STRING QUE ESTÁ NO AZURE ", 
+    "secrets": { 
+        "jwtTokenSecret":"JWT TOKEN LOCAL", 
+        "apiKey":"API KEY LOCAL", 
+        "privateKey":"PRIVATE KEY LOCAL" 
+    }
+}
+```
