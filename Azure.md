@@ -366,6 +366,44 @@ Get a Domain Certificate SSL
 # Comprando um certificado digital pelo Azure
 
 - Create App Service certificate 
-  - Standard (one domain)
-  - Wildcard (subdomains)
+  - Standard (one domain) 69,99 USD/year
+  - Wildcard (subdomains) 299,99 USD/year
+
+- Upload
+  - Private Key Certificates (*.pfx)
+  - Public Key Certificates (*.cer)
+
+# Verificando o Certificado Digital
+
+- App Service Certificate
+  - Step 1: Store (Configured required Key Vault store)
+    - Key Vault Configuration
+      - Key Vault: Select from Key Vault
+        - Subscription: 
+        - Key vault
+          - Create a key vault
+            - Subscription:
+            - Resource group:
+            - Key vault name: devops-blog-keyvault
+            - Region: South Brazio
+            - Pricing tier: Standard
+  - Step 2: Verify (Perform required domain verification)
+    - Add/edit a TXT record with name @ and value
+    - Create an HTML file named: godaddy.html at **/wwwroot/.well-known/pki-validation** with content
+    - Add **app.UseStaticFiles()** to Program.cs
+
+```
+dotnet watch run
+```
+
+http://localhost:1799.well-known/pki-validation/godaddy.html
+
+```
+> git add --all
+> git commit -m "Certificate Verification"
+> git push -u origin main
+```
+
+- Actions
+- Key vaults
 
