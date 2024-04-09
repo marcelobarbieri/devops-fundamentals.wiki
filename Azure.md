@@ -541,3 +541,6 @@ Response Body:
     }
 }
 ```
+
+# Application Settings no Azure
+
