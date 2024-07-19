@@ -544,17 +544,23 @@ Response Body:
 
 # Application Settings no Azure
 
-> App Services > Settings > Configurations
-
 appsettings.json:
 
 ```json
- "ApiUrl":"http://barbieri.dev/localhost"
+  "ApiUrl":"http://barbieri.dev/localhost",
+  "Secrets":{
+    "JwtTokenSecret":"JWT TOKEN LOCAL",
+    "ApiKey":"API KEY LOCAL",
+    "PrivateKey":"PRIVATE KEY LOCAL"
+  }
 ```
 
 Program.cs:
 
 ```c#
+var secrets = new Secrets();
+app.Configuration.GetSection("Secrets").Bind(secrets);
+
 app.MapGet("/", () => new {
     ...
     apiUrl = app.Configuration.GetValue<string>("ApiUrl")
@@ -596,5 +602,47 @@ https://[localhost:7026](https://localhost:7026/)/
         "privateKey": "PRIVATE KEY LOCAL"
     },
     "apiUrl": "http://barbieri.dev/localhost"
+}
+```
+
+```
+git add --all
+git commit -m "Alterando o valor da configuração"
+git push -u origin main
+```
+
+- GitHub Actions
+
+- Portal Azure
+  - App Services
+  - Settings
+  - Configurations
+    - + New application settings 
+      - Add/Edit application settings
+        - Name: ApiUrl
+        - Value: https://barbieri.dev/azure
+    - + New application settings
+      - Add/Edit application settings
+        - Name: Secrets__JwtTokenSecret
+        - Value: JWT TOKEN AZURE
+    - Save Changes
+    - Continue
+> Os demais secrets não serão adicionados para mostrar que os valores existentes no **appsettings.json** serão mantidos.
+
+- Postman
+  
+GET https://<dominio>
+
+Response Body:
+
+```json
+{ 
+    "connectionStrings": "CONNECTION STRING QUE ESTÁ NO AZURE", 
+    "secrets": { 
+        "jwtTokenSecret":"JWT TOKEN AZURE", 
+        "apiKey":"API KEY LOCAL", 
+        "privateKey":"PRIVATE KEY LOCAL" 
+    },
+    "apiUrl":"https://barbieri.dev/azure"
 }
 ```
