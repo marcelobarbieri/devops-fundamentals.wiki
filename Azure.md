@@ -550,9 +550,7 @@ AppSettings.json:
 
 ```json
 ...
-
  "ApiUrl":"http://barbieri.dev/localhost",
-
 ...
 ```
 
@@ -560,18 +558,15 @@ Program.cs:
 
 ```c#
 ...
-
 app.MapGet("/", () => new {
     ...
     apiUrl = app.Configuration.GetValue<string>("ApiUrl")
 });
-
 ...
-
 ```
 
 ```ps
-dotnet watch run
+> dotnet watch run
 
 dotnet watch 🔥 Hot reload enabled. For a list of supported edits, see https://aka.ms/dotnet/hot-reload.
   💡 Press "Ctrl + R" to restart.
