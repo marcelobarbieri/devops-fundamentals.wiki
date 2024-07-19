@@ -546,23 +546,19 @@ Response Body:
 
 > App Services > Settings > Configurations
 
-AppSettings.json:
+appsettings.json:
 
 ```json
-...
- "ApiUrl":"http://barbieri.dev/localhost",
-...
+ "ApiUrl":"http://barbieri.dev/localhost"
 ```
 
 Program.cs:
 
 ```c#
-...
 app.MapGet("/", () => new {
     ...
     apiUrl = app.Configuration.GetValue<string>("ApiUrl")
 });
-...
 ```
 
 ```ps
