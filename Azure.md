@@ -544,3 +544,66 @@ Response Body:
 
 # Application Settings no Azure
 
+> App Services > Settings > Configurations
+
+AppSettings.json:
+
+```json
+...
+
+ "ApiUrl":"http://barbieri.dev/localhost",
+
+...
+```
+
+Program.cs:
+
+```c#
+...
+
+app.MapGet("/", () => new {
+    ...
+    apiUrl = app.Configuration.GetValue<string>("ApiUrl")
+});
+
+...
+
+```
+
+```ps
+dotnet watch run
+
+dotnet watch 🔥 Hot reload enabled. For a list of supported edits, see https://aka.ms/dotnet/hot-reload.
+  💡 Press "Ctrl + R" to restart.
+dotnet watch 🔧 Building...
+Restauração concluída (0,4s)
+Você está usando uma versão de visualização do .NET. Veja: https://aka.ms/dotnet-support-policy
+  devops-blog êxito (2,3s) → bin\Debug\net6.0\devops-blog.dll
+
+Construir êxito em 2,8s
+dotnet watch 🚀 Started
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: https://localhost:7026
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5157
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: C:\Dev\devops-blog\
+```
+
+https://[localhost:7026](https://localhost:7026/)/
+
+```json
+{
+    "connectionString": "VALOR LOCAL",
+    "secrets": {
+        "jwtTokenSecret": "JWT TOKEN LOCAL",
+        "apiKey": "API KEY LOCAL",
+        "privateKey": "PRIVATE KEY LOCAL"
+    },
+    "apiUrl": "http://barbieri.dev/localhost"
+}
+```
