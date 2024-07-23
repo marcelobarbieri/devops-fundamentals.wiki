@@ -668,14 +668,25 @@ Response Body:
 
 > Gerenciamento de Armazenamento em Nuvem ([Azure Storage Explorer](https://azure.microsoft.com/pt-br/products/storage/storage-explorer/))
 
-- Storage Accounts
-  - Blob Containers
+Azure Storage Explorer:
   - File Shared
   - Queues
   - Tables
 
+# Storage Containers
 
+- Data Storage
+  - Containers
+    - Container
+      - Name: user-images
+      - Public Access Level: Container (anonymous read access for containers and blobs)
+    - Create
 
+Azure Storage Explorer:
+
+- Storage Accounts
+  - Blob Containers
+    - user-images
 
 
 
