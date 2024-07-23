@@ -660,3 +660,22 @@ Response Body:
       - Redundancy: Locally-redundante storage (LRS)
       - Review + create
       - Create
+
+# Azure Storage Explorer
+
+- Security + networking
+  - Access keys
+
+> Gerenciamento de Armazenamento em Nuvem ([Azure Storage Explorer](https://azure.microsoft.com/pt-br/products/storage/storage-explorer/))
+
+- Storage Accounts
+  - Blob Containers
+  - File Shared
+  - Queues
+  - Tables
+
+
+
+
+
+
