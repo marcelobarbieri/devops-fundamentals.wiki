@@ -646,3 +646,17 @@ Response Body:
     "apiUrl":"https://barbieri.dev/azure"
 }
 ```
+
+# Criando um Storage Account
+
+- Services
+  - Storage Accounts
+    - Create
+      - Subscription
+      - Resource Group
+      - Storage Account Name
+      - Region: (South America) Brazil South
+      - Performance: Standard
+      - Redundancy: Locally-redundante storage (LRS)
+      - Review + create
+      - Create
